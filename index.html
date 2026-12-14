@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sergio Vicente Barberá · Portfolio</title>
-<meta name="description" content="Portfolio de Sergio Vicente Barberá: informática gráfica y rendering.">
+<meta name="description" content="Portfolio Sergio Vicente Barberá: computer graphics and rendering.">
 <style>
 :root{--bg:#0d0f14;--panel:#151922;--line:#262c3a;--text:#e8eaf0;--mut:#9aa3b5;--acc:#ff9f45;--acc2:#5cc8ff}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -52,7 +52,7 @@ header::after{content:"";position:absolute;inset:0;background:linear-gradient(tr
 </head>
 <body>
 
-<nav><div class="wrap"><b data-t="nombre"></b><div><a href="#proyectos">Proyectos</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a></div></div></nav>
+<nav><div class="wrap"><b data-t="nombre"></b><div><a href="#proyectos">Projects</a><a href="#sobre">About me</a><a href="#contacto">Contact</a></div></div></nav>
 
 <header>
   <div class="wrap">
@@ -63,17 +63,17 @@ header::after{content:"";position:absolute;inset:0;background:linear-gradient(tr
 
 <main class="wrap">
   <section id="proyectos">
-    <h2>Proyectos</h2>
+    <h2>Projects</h2>
     <div class="filters" id="filters"></div>
     <div id="list"></div>
   </section>
   <section id="sobre">
-    <h2>Sobre mí</h2>
-    <p data-t="sobre"></p>
+    <h2>About me</h2>
+    <p data-t="sobre" style="white-space:pre-line"></p>
     <div class="tags" id="skills"></div>
   </section>
   <section id="contacto">
-    <h2>Contacto</h2>
+    <h2>Contact</h2>
     <div class="links" id="contact"></div>
   </section>
 </main>
@@ -88,15 +88,15 @@ header::after{content:"";position:absolute;inset:0;background:linear-gradient(tr
    ===================================================================== */
 const YO = {
   nombre: "Sergio Vicente Barberá",
-  titular: "Informática gráfica y rendering.",
-  sobre: "[2 o 3 frases sobre ti: qué te gusta crear, qué estudias y qué tipo de puesto buscas]",
-  habilidades: ["C++", "GLSL", "[API gráfica]", "[Motor]", "[Herramienta]"],
+  titular: "Computer graphics and rendering.",
+  sobre: "I'm a Multimedia Engineer with a Master's degree in Computer Graphics, Games and Virtual Reality, focused on graphics programming and real-time rendering.\nMy interests lie in understanding and developing the technology behind computer graphics, from low-level rendering techniques and GPU programming to physically based simulation and 3D visualization.\nThroughout my academic projects, I have worked with C++, Vulkan, OpenGL, GLSL and CUDA, exploring areas such as rendering pipelines, ray tracing, physically based rendering and GPU-accelerated computation.\nI'm particularly interested in graphics engines, rendering technologies, scientific visualization and simulation. I enjoy tackling technical challenges, understanding how things work under the hood, and building solutions from the ground up.\nI'm always looking to expand my knowledge and take on new challenges in computer graphics and software development.",
+  habilidades: ["C++", "Vulkan", "OpenGL", "GLSL", "CUDA"],
   fondo: "img/portada.jpg",             // opcional: un render tuyo, p. ej. "img/portada.jpg"
   contacto: [            // deja url vacía ("") para ocultar un enlace
-    { texto: "Email",    url: "mailto:vicentebarberasergio@gmail.com" },
+    { texto: "Email",    url: "mailto:sergiovicentebarbera@gmail.com" },
     { texto: "GitHub",   url: "https://github.com/TU-USUARIO" },
     { texto: "LinkedIn", url: "" },
-    { texto: "CV", url: "CV.pdf" }   // p. ej. "cv.pdf"
+    { texto: "CV", url: "CV_SergioVicenteBarbera.pdf" }   // p. ej. "cv.pdf"
   ]
 };
 
@@ -108,28 +108,28 @@ const YO = {
      comparar: { antes: "img/a.jpg", despues: "img/b.jpg", etiquetas: ["1 spp", "1024 spp"] }   */
 const PROYECTOS = [
   {
-    titulo: "[Ejemplo: Path tracer]",
-    meta: "[Contexto · año · individual o en grupo]",
-    descripcion: "[Qué hace y qué problema resuelve, en 2 frases]",
-    puntos: ["[Técnica que implementaste tú]", "[Un reto y cómo lo resolviste]", "[Resultado medible: tiempo, ruido, FPS]"],
+    titulo: "[Example: Path tracer]",
+    meta: "[Context · year · solo or team]",
+    descripcion: "[What it does and which problem it solves, in 2 sentences]",
+    puntos: ["[Technique you implemented]", "[A challenge and how you solved it]", "[Measurable result: time, noise, FPS]"],
     tags: ["C++", "Ray tracing"],
     comparar: { antes: "", despues: "", etiquetas: ["1 spp", "1024 spp"] },
     codigo: "", demo: ""
   },
   {
-    titulo: "[Ejemplo: Tu propio motor o juego]",
-    meta: "[Año · individual o en grupo]",
-    descripcion: "[Descripción breve]",
-    puntos: ["[Técnica]", "[Resultado]"],
-    tags: ["OpenGL", "Shaders", "Tiempo real"],
+    titulo: "[Example: Your own engine or game]",
+    meta: "[Year · solo or team]",
+    descripcion: "[Short description]",
+    puntos: ["[Technique]", "[Result]"],
+    tags: ["OpenGL", "Shaders", "Real-time"],
     video: "",
     codigo: "", demo: ""
   },
   {
-    titulo: "[Ejemplo: Experimento con shaders]",
-    meta: "[Año · individual o en grupo]",
-    descripcion: "[Descripción breve]",
-    puntos: ["[Técnica]", "[Resultado]"],
+    titulo: "[Example: Shader experiment]",
+    meta: "[Year · solo or team]",
+    descripcion: "[Short description]",
+    puntos: ["[Technique]", "[Result]"],
     tags: ["GLSL", "Procedural"],
     imagen: "",
     codigo: "", demo: ""
@@ -156,17 +156,17 @@ function media(p) {
   if (p.comparar) {
     const [a, b] = p.comparar.etiquetas;
     box.classList.add("compare");
-    const after = el("div", "after"); after.append(image(p.comparar.despues, "Aquí va tu render «" + b + "»", "b"));
+    const after = el("div", "after"); after.append(image(p.comparar.despues, "Your «" + b + "» render goes here", "b"));
     const range = el("input"); range.type = "range"; range.min = 0; range.max = 100; range.value = 50;
-    range.setAttribute("aria-label", "Comparar " + a + " y " + b);
+    range.setAttribute("aria-label", "Compare " + a + " and " + b);
     range.oninput = () => box.style.setProperty("--x", range.value + "%");
     const la = el("span", "lab", a); la.style.left = "10px";
     const lb = el("span", "lab", b); lb.style.right = "10px";
-    box.append(image(p.comparar.antes, "Aquí va tu render «" + a + "»"), after, el("div", "bar"), la, lb, range);
+    box.append(image(p.comparar.antes, "Your «" + a + "» render goes here"), after, el("div", "bar"), la, lb, range);
   } else if (p.video) {
     const v = el("video"); v.src = p.video; v.controls = v.loop = v.muted = v.playsInline = true; v.preload = "metadata"; box.append(v);
   } else {
-    box.append(image(p.imagen, "video" in p ? "Aquí va tu vídeo" : "Aquí va tu imagen"));
+    box.append(image(p.imagen, "video" in p ? "Your video goes here" : "Your image goes here"));
   }
   return box;
 }
@@ -178,13 +178,13 @@ PROYECTOS.forEach(p => {
   const ul = el("ul"); (p.puntos || []).forEach(t => ul.append(el("li", "", t))); body.append(ul);
   const tags = el("div", "tags"); p.tags.forEach(t => tags.append(el("span", "", t))); body.append(tags);
   const links = el("div", "links");
-  if (p.codigo) links.append(link("Ver código", p.codigo));
-  if (p.demo) links.append(link("Ver demo", p.demo));
+  if (p.codigo) links.append(link("View code", p.codigo));
+  if (p.demo) links.append(link("View demo", p.demo));
   body.append(links); art.append(media(p), body); art.dataset.tags = JSON.stringify(p.tags); list.append(art);
 });
 
 const filters = document.getElementById("filters");
-["Todos", ...new Set(PROYECTOS.flatMap(p => p.tags))].forEach((t, i) => {
+["All", ...new Set(PROYECTOS.flatMap(p => p.tags))].forEach((t, i) => {
   const b = el("button", "", t); b.type = "button"; b.setAttribute("aria-pressed", i === 0);
   b.onclick = () => {
     [...filters.children].forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -194,7 +194,7 @@ const filters = document.getElementById("filters");
 });
 
 /* Fondo de la cabecera: tu propio render, si lo indicas en YO.fondo */
-if (YO.fondo) document.querySelector("header").style.backgroundImage = `linear-gradient(transparent 30%, var(--bg)), url("${YO.fondo}")`;
+if (YO.fondo) document.querySelector("header").style.backgroundImage = `url("${YO.fondo}")`;
 </script>
 </body>
 </html>
